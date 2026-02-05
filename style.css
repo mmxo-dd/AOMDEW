@@ -1,0 +1,544 @@
+/* ========== VARIABLES (Earth Tone Theme) ========== */
+:root {
+    --color-sage: #819A91;
+    --color-light-green: #A7C1A8;
+    --color-beige: #D1D8BE;
+    --color-cream: #EEEFE0;
+    --color-brown: #8E806A;
+    --color-dark-brown: #4A4036;
+    --color-sand: #C3B091;
+    --color-light-sand: #E4CDA7;
+    --color-peach: #FFE6BC;
+    --color-text-dark: #4A4036;
+    --color-white: #FFFFFF;
+    
+    --font-heading: 'Mali', cursive;
+    --font-body: 'Prompt', sans-serif;
+}
+
+/* ========== MAIN STYLES ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-cream);
+    color: var(--color-text-dark);
+    transition: all 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-brown);
+}
+
+/* ========== LOADING SCREEN ========== */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-cream);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loading-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-img {
+    /* [ข้อ 4] ปรับขนาดรูปให้ใหญ่ขึ้น (250px) */
+    width: 250px !important; 
+    height: 250px !important;
+    object-fit: contain;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+.progress-container {
+    width: 300px;
+    height: 10px;
+    background-color: var(--color-beige);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: var(--color-sage);
+    border-radius: 20px;
+    transition: width 0.1s linear;
+}
+
+.loading-text {
+    margin-top: 15px;
+    font-family: var(--font-heading);
+    color: var(--color-sage);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ========== PRODUCT CARD ========== */
+.product-card {
+    background: var(--color-white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(142, 128, 106, 0.1);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    border: 1px solid var(--color-beige);
+}
+
+.product-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(142, 128, 106, 0.2);
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background-color: var(--color-cream);
+}
+
+.product-name {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-brown);
+}
+
+.product-price {
+    font-weight: 700;
+    color: var(--color-sage);
+    font-size: 1.2rem;
+}
+
+/* ========== BUTTONS ========== */
+.btn-add-to-cart {
+    background: linear-gradient(135deg, var(--color-sage) 0%, var(--color-light-green) 100%);
+    color: var(--color-white);
+    border: none;
+    padding: 0.75rem;
+    border-radius: 25px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(129, 154, 145, 0.3);
+}
+
+.btn-add-to-cart:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 6px 15px rgba(129, 154, 145, 0.5);
+    background: linear-gradient(135deg, var(--color-light-green) 0%, var(--color-sage) 100%);
+}
+
+.btn-add-to-cart:active {
+    transform: scale(0.95);
+}
+
+.quantity-btn {
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--color-beige);
+    background: var(--color-white);
+    color: var(--color-brown);
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quantity-btn:hover {
+    background: var(--color-peach);
+    color: var(--color-text-dark);
+    border-color: var(--color-sand);
+}
+
+/* ========== DARK MODE (Improved Contrast) ========== */
+/* [ข้อ 1 และ 3] ปรับปรุง Dark Mode ให้อ่านง่ายและครอบคลุมทุกหน้า */
+body.dark-mode {
+    background-color: #262422 !important; /* พื้นหลังสีน้ำตาลเข้มเกือบดำ */
+    color: var(--color-cream) !important;
+}
+
+/* บังคับ Override สีพื้นหลังของ Tailwind (bg-white, bg-gray-50) เมื่ออยู่ใน Dark Mode */
+body.dark-mode .bg-white,
+body.dark-mode .bg-gray-50, 
+body.dark-mode .bg-gray-100 {
+    background-color: #38332E !important; /* สีพื้นหลัง Card/Container */
+    color: var(--color-cream) !important;
+    border-color: #4A4036 !important;
+}
+
+/* ปรับสีตัวอักษรให้สว่างขึ้นเพื่อ Contrast ที่ดี */
+body.dark-mode h1, 
+body.dark-mode h2, 
+body.dark-mode h3, 
+body.dark-mode h4, 
+body.dark-mode .product-name {
+    color: #E4CDA7 !important; /* สี Sand สว่าง */
+}
+
+body.dark-mode .text-gray-600,
+body.dark-mode .text-gray-700,
+body.dark-mode .text-gray-800 {
+    color: #D1D8BE !important; /* สี Beige สว่าง */
+}
+
+/* ปรับสี Card สินค้าใน Dark Mode */
+body.dark-mode .product-card {
+    background-color: #38332E;
+    border-color: #4A4036;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .product-price {
+    color: #A7C1A8; /* สีเขียวอ่อน */
+}
+
+/* ปรับสี Input fields ใน Dark Mode */
+body.dark-mode input, 
+body.dark-mode select {
+    background-color: #4A4036 !important;
+    color: #FFFFFF !important;
+    border-color: #5C554B !important;
+}
+
+/* ========== DARK MODE: CART & HISTORY FIX (ส่วนสำคัญที่เพิ่มเข้ามา) ========== */
+/* ปรับสีป้ายสถานะออเดอร์ใน Dark Mode ให้อ่านง่าย */
+body.dark-mode .bg-yellow-100 {
+    background-color: #5C4B2E !important;
+    color: #FFE6BC !important;
+    border: 1px solid #C3B091;
+}
+body.dark-mode .bg-green-100 {
+    background-color: #2E4B38 !important;
+    color: #A7C1A8 !important;
+    border: 1px solid #819A91;
+}
+body.dark-mode .bg-blue-100 {
+    background-color: #2E3B4B !important;
+    color: #A7C1E4 !important;
+    border: 1px solid #6A7A8E;
+}
+/* ปุ่มบวกลบในตะกร้า */
+body.dark-mode .bg-gray-200 {
+    background-color: #4A4036 !important;
+    color: #FFF !important;
+}
+body.dark-mode .bg-gray-200:hover {
+    background-color: #5C554B !important;
+}
+
+/* ========== ANIMATION STYLES (รวมไว้ที่นี่ทีเดียว) ========== */
+
+/* เพิ่ม class นี้ให้ตัวคลุม Grid เพื่อกันสินค้าล้นจอตอนเลื่อน */
+.products-container-wrapper {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+    padding: 10px 0; /* เผื่อพื้นที่ให้เงา */
+}
+
+/* ตัว Grid หลัก */
+#productsGrid {
+    /* ตั้งค่าเริ่มต้น: อยู่ตรงกลาง, มองเห็นชัด, เคลื่อนไหวสมูท */
+    transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* 1. ท่าเตรียมออก: เลื่อนไปทางซ้าย + จางหาย */
+.grid-slide-out-left {
+    transform: translateX(-50px) !important; /* เลื่อนซ้าย */
+    opacity: 0 !important;
+}
+
+/* 2. ท่าเตรียมเข้า: ไปรอทางขวาแบบทันที (ห้ามมี Transition) */
+.grid-slide-in-right-start {
+    transition: none !important; /* ปิด Effect ชั่วคราวเพื่อให้วาร์ปไปขวาทันที */
+    transform: translateX(50px) !important; /* เริ่มที่ขวา */
+    opacity: 0 !important;
+}
+
+/* ==========================================
+   CUTIE ANIMATIONS & MICRO-INTERACTIONS 
+   ========================================== */
+
+/* 1. อนิเมชั่น "ปุ่มเต้นเบาๆ" (Attention Seeker)
+   ใช้สำหรับปุ่มตะกร้าเพื่อให้ดูน่าสนใจเมื่อมีของข้างใน */
+@keyframes cute-bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+#cartCount:not(:empty) {
+    animation: cute-bounce 2s ease-in-out infinite;
+    display: flex;
+    box-shadow: 0 0 15px rgba(129, 154, 145, 0.4);
+}
+
+/* 2. อนิเมชั่น "การ์ดลอยล่อง" (Floating Entrance)
+   ทำให้การ์ดสินค้าดูเบาสบายตา */
+.product-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.product-card:hover {
+    transform: translateY(-12px) scale(1.03) !important;
+    box-shadow: 0 20px 30px rgba(142, 128, 106, 0.25) !important;
+}
+
+/* 3. เอฟเฟกต์ "กดแล้วยุบ" (Soft Press)
+   เพิ่มความรู้สึกเหมือนสัมผัสจริงให้กับทุกปุ่ม */
+button:active, .quantity-btn:active {
+    transform: scale(0.9) !important;
+    transition: 0.1s;
+}
+
+/* 4. อนิเมชั่น "หมุนเล็กน้อย" สำหรับปุ่มภาษา
+   เพิ่มความขี้เล่นเวลาเอาเมาส์ไปวาง */
+button[onclick^="switchLanguage"]:hover {
+    transform: rotate(15deg) scale(1.2);
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+}
+
+/* 5. อนิเมชั่น "เครื่องหมายถูกเด้ง" (Success Pop)
+   สำหรับหน้าสั่งซื้อสำเร็จเพื่อให้ดูน่าประทับใจ */
+@keyframes success-pop {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+#orderSuccessSection .bg-green-100 {
+    animation: success-pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* 6. อนิเมชั่น "แถบโหลดนุ่มนวล"
+   ปรับให้ ProgressBar มีแสงวิ่งผ่านเบาๆ */
+@keyframes progress-shine {
+    0% { background-position: -200px 0; }
+    100% { background-position: 200px 0; }
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, 
+        var(--color-sage) 0%, 
+        var(--color-light-green) 50%, 
+        var(--color-sage) 100%);
+    background-size: 200% 100%;
+    animation: progress-shine 2s linear infinite;
+}
+
+/* 7. เอฟเฟกต์ "ตัวหนังสือค่อยๆ ปรากฏ"
+   ใช้กับส่วนหัวข้อต่างๆ */
+h1, h2, #shopTitle {
+    animation: fade-in-up 0.8s ease-out;
+}
+
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== CUTE TOAST NOTIFICATION ========== */
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none; /* เพื่อไม่ให้ขวางการคลิกส่วนอื่นถ้ากล่องยังไม่หาย */
+}
+
+.toast-item {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(142, 128, 106, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 2px solid var(--color-sage);
+    min-width: 250px;
+    
+    /* Animation ขาเข้า */
+    animation: toast-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+}
+
+.toast-item.hide {
+    /* Animation ขาออก */
+    animation: toast-out 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes toast-in {
+    from { transform: translateX(100%) scale(0.5); opacity: 0; }
+    to { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+@keyframes toast-out {
+    from { transform: translateX(0) scale(1); opacity: 1; }
+    to { transform: translateX(120%) scale(0.5); opacity: 0; }
+}
+
+.toast-img {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--color-cream);
+}
+
+.toast-msg {
+    font-family: var(--font-heading);
+    color: var(--color-brown);
+    font-size: 0.95rem;
+}
+
+/* ปรับสีสำหรับ Dark Mode */
+body.dark-mode .toast-item {
+    background: #38332E;
+    border-color: var(--color-light-green);
+}
+body.dark-mode .toast-msg {
+    color: var(--color-cream);
+}
+
+/* 1. บังคับให้แถบหมวดหมู่เรียงแถวเดียวและเลื่อนได้ */
+.flex-wrap.gap-2.mb-6 {
+    display: flex !important;
+    flex-wrap: nowrap !important; /* ห้ามขึ้นบรรทัดใหม่ */
+    overflow-x: auto !important; /* ยอมให้เลื่อนซ้าย-ขวา */
+    padding-bottom: 10px;
+    -webkit-overflow-scrolling: touch; /* ให้รูดในมือถือลื่นๆ */
+}
+
+/* 2. ป้องกันไม่ให้ปุ่มถูกบีบจนตัวหนังสือเบี้ยว */
+.flex-wrap.gap-2.mb-6 button {
+    flex: 0 0 auto !important; /* ห้ามยืดหรือหดปุ่ม */
+    white-space: nowrap !important; /* ห้ามตัวหนังสือตัดขึ้นบรรทัดใหม่ */
+}
+
+/* 3. ซ่อนแถบเลื่อน (Scrollbar) เพื่อความสวยงาม */
+.flex-wrap.gap-2.mb-6::-webkit-scrollbar {
+    display: none;
+}
+.flex-wrap.gap-2.mb-6 {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Typography Enhancement */
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+    letter-spacing: 0.02em; /* Makes English text easier to read */
+}
+
+/* Specific styling for English headings to look more elegant */
+h1, h2, h3, .product-name {
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+/* Refined Shadows for Product Cards */
+.product-card {
+    box-shadow: 0 10px 20px -5px rgba(142, 128, 106, 0.15);
+    border: 1px solid rgba(209, 216, 190, 0.5); /* Subtle border using --color-beige */
+}
+
+.product-card:hover {
+    box-shadow: 0 20px 40px -10px rgba(142, 128, 106, 0.3);
+}
+
+/* Tactile Button Feedback */
+.btn-add-to-cart {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glossy shine effect on hover */
+.btn-add-to-cart::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    transform: rotate(45deg);
+    transition: 0.5s;
+    pointer-events: none;
+}
+
+.btn-add-to-cart:hover::after {
+    left: 100%;
+    top: 100%;
+}
+
+/* Cart Item Polish */
+#cartItems > div {
+    border-bottom: 1px solid var(--color-beige);
+    padding: 1rem 0;
+    transition: background 0.2s;
+}
+
+#cartItems > div:last-child {
+    border-bottom: none;
+}
+
+/* Focus state for accessibility */
+button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--color-sage);
+    outline-offset: 2px;
+}
+
+/* Styling for 'No Products Found' message */
+.col-span-full.text-center {
+    background: rgba(238, 239, 224, 0.5); /* Semi-transparent cream */
+    border-radius: 20px;
+    padding: 3rem;
+    border: 2px dashed var(--color-beige);
+    color: var(--color-brown);
+}
+
+/* Dark Mode Refinements */
+body.dark-mode .product-card {
+    background: linear-gradient(145deg, #3d3832, #322d29);
+    box-shadow: 10px 10px 20px #1a1816, -5px -5px 15px #4a443d;
+    border: 1px solid #4A4036;
+}
+
+body.dark-mode .toast-item {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    background: #38332E;
+}
